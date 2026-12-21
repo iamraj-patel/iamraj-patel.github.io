@@ -62,15 +62,18 @@
   var burger = document.querySelector('.burger');
   var mobileNav = document.querySelector('.nav-mobile');
   if (burger && mobileNav) {
+      mobileNav.inert = true;
     burger.addEventListener('click', function () {
       var open = mobileNav.classList.toggle('open');
       burger.setAttribute('aria-expanded', String(open));
+        mobileNav.inert = !open;
       burger.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       document.body.classList.toggle('locked', open);
     });
     mobileNav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         mobileNav.classList.remove('open');
+        mobileNav.inert = true;
         burger.setAttribute('aria-expanded', 'false');
         burger.setAttribute('aria-label', 'Open navigation');
         document.body.classList.remove('locked');
