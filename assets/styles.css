@@ -829,3 +829,141 @@ body *{min-width:0}
   .nav-mobile a{font-size:1.9rem}
   .career-heading h2{font-size:2.35rem}
 }
+
+/* Targeted usability fixes; original visual language remains intact. */
+.counts b:not([data-count]){font-size:clamp(1.05rem,2.1vw,2rem);letter-spacing:-.035em;overflow-wrap:anywhere}
+@media(max-width:980px){
+  .nav-mobile{top:0!important;bottom:0!important;max-height:100dvh}
+  .nav-mobile a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+}
+@media(max-width:620px){
+  .contact-mail{font-size:clamp(1.25rem,6vw,2rem);min-height:56px}
+  .nav-mobile{padding-top:max(88px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));justify-content:center}
+  .nav-mobile a{padding-block:clamp(9px,2vh,18px)}
+}
+@media(hover:none){.contact-mail:active{color:var(--lime)}}
+@media(prefers-reduced-motion:reduce){.nav-mobile{transition:none!important}}
+@media(max-width:980px){
+  .head:not(.light) .burger[aria-expanded="false"] i{background:var(--paper)}
+  .head .burger[aria-expanded="true"] i{background:var(--ink)}
+}
+
+/* Section 05: balanced, centered editorial heading. */
+.career>.tag{text-align:center}
+.career-heading{
+  max-width:1080px;
+  margin-inline:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:clamp(22px,3vw,38px);
+}
+.career-heading h2{max-width:100%;text-wrap:balance}
+.career-heading p{max-width:680px;margin:0 auto;text-wrap:pretty}
+.career-list{max-width:1280px}
+
+/* Section 07: center the entire contact composition, including footer links. */
+.contact>.tag{text-align:center}
+.contact-mid{
+  align-items:center;
+  text-align:center;
+  margin-inline:auto;
+  width:100%;
+}
+.contact-head{text-align:center;text-wrap:balance}
+.contact-mail{
+  width:min(100%,520px);
+  justify-content:center;
+  text-align:center;
+  gap:clamp(16px,3vw,30px);
+}
+.contact-mail:hover{padding-left:0}
+.contact-foot{
+  display:flex!important;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  gap:16px clamp(18px,3vw,36px)!important;
+}
+.contact-foot span:last-child{width:auto}
+@media(max-width:620px){
+  .career-heading{gap:22px}
+  .career-heading h2{font-size:clamp(2.3rem,10vw,3.5rem)}
+  .career-heading p{max-width:38ch}
+  .contact-mid{gap:clamp(24px,6vw,44px)}
+  .contact-mail{width:min(100%,360px)}
+  .contact-foot{display:flex!important;flex-direction:column;gap:16px!important}
+  .contact-foot span:last-child{width:auto}
+}
+
+/* Cohesive centered composition across all content sections.
+   Preserve original colors, typography, effects, and mobile menu. */
+.hero-top{justify-content:center;align-items:center;gap:clamp(18px,4vw,55px);text-align:center}
+.hero-type{text-align:center;margin-inline:auto}
+.line-mask,.line-mask.push{text-align:center}
+.line-mask>span,.line-mask.push>span{margin-inline:auto!important}
+.hero-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;gap:clamp(22px,4vw,55px)}
+.hero-note{flex-basis:100%;text-align:center}
+.hero-sub{max-width:580px;margin-inline:auto}
+.hero-cta{flex:0 0 auto}
+.cipher-line{text-align:center}
+.intro>.tag,.intro-head,.intro-grid{text-align:center}
+.intro-head{margin-inline:auto;text-wrap:balance}
+.intro-grid{max-width:1050px;margin-inline:auto}
+.intro-grid>div{min-width:0}
+.intro-grid p{max-width:48ch;margin-inline:auto}
+.work-head{text-align:center}
+.work-head h2{text-wrap:balance}
+.row{grid-template-columns:70px minmax(0,1fr) 260px 60px}
+.row-no{text-align:center}
+.row-title{text-align:center}
+.row-meta{text-align:center}
+.row-go{text-align:center}
+.about>.tag{text-align:center}
+.about-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:1000px}
+.about-head{text-align:center}
+.about-body{max-width:740px;margin-inline:auto;text-align:center}
+.about-links{justify-content:center}
+.counts article{text-align:center;padding-inline:18px!important}
+.counts span{margin-inline:auto}
+.stack>.tag,.stack-head,.faq>.tag,.faq-head{text-align:center}
+.stack-list,.faq-list{max-width:1120px}
+.stack summary,.faq summary{grid-template-columns:70px minmax(0,1fr) 70px}
+.stack summary b,.faq summary b{text-align:center;text-wrap:balance}
+.stack details>div,.faq details>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.stack details p,.faq details p{max-width:700px;text-align:center;margin-inline:auto}
+.stack details em{align-self:center;justify-self:center;text-align:center;margin:0}
+.career article{grid-template-columns:140px minmax(210px,.65fr) minmax(250px,.85fr) minmax(300px,1.2fr);text-align:center;align-items:start}
+.career article>span,.career h3,.career h4,.career p{text-align:center}
+.career p{margin-inline:auto}
+.foot{justify-content:center;text-align:center}
+@media(max-width:980px){
+  .row{grid-template-columns:46px minmax(0,1fr) 38px}
+  .row-title,.row-meta{grid-column:2;text-align:center}
+  .row-go{grid-column:3;grid-row:1/span 3}
+  .career article{grid-template-columns:120px minmax(0,1fr)}
+  .career article>span{grid-column:1;grid-row:1/span 3}
+  .career h3,.career h4,.career p{grid-column:2}
+  .stack summary,.faq summary{grid-template-columns:48px minmax(0,1fr) 48px}
+}
+@media(max-width:620px){
+  .hero-top{justify-content:center;flex-wrap:wrap}
+  .hero-type{text-align:center}
+  .hero-foot{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .hero-cta{align-self:center;justify-self:center}
+  .intro-grid{display:flex;flex-direction:column;align-items:center}
+  .row{grid-template-columns:30px minmax(0,1fr) 26px}
+  .row-title,.row-meta{text-align:center}
+  .counts article{text-align:center}
+  .stack summary,.faq summary{grid-template-columns:30px minmax(0,1fr) 30px}
+  .stack details>div,.faq details>div{display:flex!important;flex-direction:column;align-items:center;padding:0 12px 28px}
+  .stack details p,.faq details p{max-width:100%}
+  .career article{grid-template-columns:1fr!important;text-align:center}
+  .career article>span,.career h3,.career h4,.career p{grid-column:1!important;grid-row:auto!important;text-align:center}
+}
+/* Keep hero supporting copy and CTA on the same centered axis at every width. */
+.hero-foot{flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3vw,32px)}
+.hero-note{flex-basis:auto;width:100%}
+.hero-sub{width:min(100%,580px)}
+.hero-cta{align-self:center;justify-self:center}
